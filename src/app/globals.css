@@ -1,23 +1,40 @@
 @import "tailwindcss";
 
+/* Graphite ramp, one amber accent, severity colors that carry meaning */
 :root {
-  --background: #0e0f11;
-  --surface: #16181b;
-  --border: #26292e;
-  --foreground: #e6e7e9;
-  --muted: #8b9099;
+  --background: #141415;
+  --surface: #19191b;
+  --raised: #232325;
+  --border: rgb(237 237 237 / 0.08);
+  --border-strong: rgb(237 237 237 / 0.16);
+  --foreground: #ededed;
+  --secondary: #a1a1a6;
+  --muted: #85858b;
   --accent: #f5a524;
+  --sev-high: #e5484d;
+  --sev-medium: #f5a524;
+  --sev-low: #85858b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-raised: var(--raised);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-sev-high: var(--sev-high);
+  --color-sev-medium: var(--sev-medium);
+  --color-sev-low: var(--sev-low);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: dark;
 }
 
 body {
@@ -28,9 +45,9 @@ body {
 
 /* Rendered review markdown */
 .review h2 {
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin: 1.5rem 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin: 24px 0 8px;
   color: var(--foreground);
 }
 .review h2:first-child {
@@ -38,42 +55,49 @@ body {
 }
 .review p,
 .review li {
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: #c9ccd1;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--secondary);
 }
 .review p {
-  margin: 0.5rem 0;
+  margin: 8px 0;
 }
 .review ol {
   list-style: decimal;
-  padding-left: 1.25rem;
+  padding-left: 20px;
+}
+.review ol::marker,
+.review li::marker {
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
 }
 .review ul {
   list-style: disc;
-  padding-left: 1.25rem;
+  padding-left: 20px;
 }
 .review li {
-  margin: 0.5rem 0;
+  margin: 12px 0;
 }
 .review strong {
-  color: var(--accent);
-  font-weight: 600;
+  color: var(--foreground);
+  font-weight: 500;
 }
 .review code {
   font-family: var(--font-geist-mono), monospace;
-  font-size: 0.82em;
-  background: #1f2226;
-  padding: 0.1rem 0.3rem;
+  font-size: 0.8em;
+  color: var(--foreground);
+  background: var(--raised);
+  padding: 1px 4px;
   border-radius: 4px;
 }
 .review pre {
-  background: #0a0b0c;
+  background: var(--background);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 1rem;
+  padding: 16px;
   overflow-x: auto;
-  margin: 0.75rem 0;
+  margin: 12px 0;
 }
 .review pre code {
   background: none;
@@ -82,7 +106,9 @@ body {
   line-height: 1.6;
 }
 .review blockquote {
-  border-left: 2px solid var(--accent);
-  padding-left: 0.75rem;
+  border-left: 2px solid var(--border-strong);
+  padding-left: 12px;
+}
+.review blockquote p {
   color: var(--muted);
 }
