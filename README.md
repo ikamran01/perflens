@@ -2,6 +2,8 @@
 
 Paste a React component and get a performance review from Claude. PerfLens finds what makes the component re-render or slow down, ranks each problem by severity, explains it, and rewrites the component with the fixes applied.
 
+![PerfLens: a React component on the left, Claude's ranked performance review on the right](docs/screenshot.png)
+
 PerfLens works in two places:
 
 - **Web app:** paste one component and get a streamed review with the fixed code.
