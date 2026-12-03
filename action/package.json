@@ -1,0 +1,12 @@
+{
+  "name": "perflens-action",
+  "private": true,
+  "type": "module",
+  "description": "GitHub Action that reviews React files in pull requests for performance problems with Claude",
+  "scripts": {
+    "test": "node --test lib.test.mjs e2e.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}

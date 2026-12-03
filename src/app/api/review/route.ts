@@ -1,25 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { WEB_SYSTEM_PROMPT } from "../../../../shared/prompts.mjs";
 import { demoReviewStream } from "./demo";
 
 const MAX_CODE_CHARS = 20_000;
 const TEXT_HEADERS = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" };
-
-const SYSTEM_PROMPT = `You review React components for performance problems.
-
-The user pastes one React component (JSX or TSX). Find what makes it slow: unnecessary re-renders, unstable props (inline objects, arrays and functions passed to memoized children), expensive work during render, missing or wrong keys, effects that run too often, state that should be derived, and context values that change on every render.
-
-Reply in Markdown with exactly these sections:
-
-## Summary
-Two sentences: how healthy the component is and the single biggest problem.
-
-## Issues
-A numbered list, most severe first. For each issue give a severity tag (**High**, **Medium** or **Low**), the line or code it refers to, why it costs performance, and the fix in one or two sentences.
-
-## Improved code
-The full component rewritten with every fix applied, in one tsx code block.
-
-Only report real problems. If the component is already fine, say so and keep the Issues list short. Do not suggest useMemo or useCallback where the work is cheap and nothing downstream is memoized; say when memoization would not help.`;
 
 const client = new Anthropic();
 
@@ -52,7 +36,7 @@ export async function POST(req: Request) {
     // If a safety classifier declines, the API re-runs the request on a fallback model.
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
-    system: SYSTEM_PROMPT,
+    system: WEB_SYSTEM_PROMPT,
     messages: [{ role: "user", content: "```tsx\n" + code + "\n```" }],
   });
 

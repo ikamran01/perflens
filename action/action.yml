@@ -1,0 +1,49 @@
+name: PerfLens React performance review
+description: Reviews the React files a pull request changes for performance problems with Claude and posts one comment with the results.
+author: Kamran Ahmad
+branding:
+  icon: zap
+  color: orange
+
+inputs:
+  anthropic-api-key:
+    description: Anthropic API key. Store it as a repository secret. If it is empty, the review is skipped with a warning.
+    required: false
+    default: ""
+  github-token:
+    description: Token used to read the pull request and write the comment.
+    required: false
+    default: ${{ github.token }}
+  model:
+    description: Claude model to use.
+    required: false
+    default: claude-opus-5-5
+  max-files:
+    description: Most files to review in one run. Extra files are listed as skipped.
+    required: false
+    default: "10"
+  extensions:
+    description: Comma-separated file extensions to review.
+    required: false
+    default: ".jsx,.tsx"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+
+    - name: Install dependencies
+      shell: bash
+      run: npm ci --omit=dev --no-audit --no-fund --prefix "${{ github.action_path }}"
+
+    - name: Review pull request
+      shell: bash
+      run: node "${{ github.action_path }}/review-pr.mjs"
+      env:
+        ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        PERFLENS_MODEL: ${{ inputs.model }}
+        PERFLENS_MAX_FILES: ${{ inputs.max-files }}
+        PERFLENS_EXTENSIONS: ${{ inputs.extensions }}
