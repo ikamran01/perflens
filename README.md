@@ -28,13 +28,14 @@ Claude API ──► text deltas streamed back as plain text ──► rendered 
 
 - **Streaming:** the route handler forwards Claude's text as it arrives, so the review shows up in the page right away instead of after the full response.
 - **The API key stays on the server.** The browser never sees it.
+- **Demo mode:** with no `ANTHROPIC_API_KEY` set, the app streams a saved review of the example component, so you can try it without a key or any API cost.
 - **Input limit:** components over 20,000 characters are rejected before any API call.
 - **Refusal fallback:** the request sets `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`). If a safety classifier declines, the API re-runs the request on a fallback model.
 - **Typed errors:** a bad key, a rate limit or an API error each gets a clear message in the UI.
 
 ## Run it locally
 
-You need Node.js 20+ and an Anthropic API key from [console.anthropic.com](https://console.anthropic.com).
+You need Node.js 20+. For live reviews of your own code, you also need an Anthropic API key from [console.anthropic.com](https://console.anthropic.com). Without one, the app runs in demo mode.
 
 ```bash
 git clone https://github.com/ikamran01/perflens.git
@@ -58,6 +59,7 @@ A public deployment spends your API credits on every review. Set a monthly spend
 src/app/
   page.tsx              UI: editor, streaming review panel
   api/review/route.ts   Server route that calls Claude and streams the reply
+  api/review/demo.ts    Saved review served in demo mode (no API key)
   sample.ts             Example component with typical performance problems
   globals.css           Theme and Markdown styles
 ```

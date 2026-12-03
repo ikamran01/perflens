@@ -1,6 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { demoReviewStream } from "./demo";
 
 const MAX_CODE_CHARS = 20_000;
+const TEXT_HEADERS = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" };
 
 const SYSTEM_PROMPT = `You review React components for performance problems.
 
@@ -22,13 +24,6 @@ Only report real problems. If the component is already fine, say so and keep the
 const client = new Anthropic();
 
 export async function POST(req: Request) {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return Response.json(
-      { error: "The server has no Anthropic API key. Add ANTHROPIC_API_KEY to .env.local and restart." },
-      { status: 500 },
-    );
-  }
-
   let code: unknown;
   try {
     ({ code } = await req.json());
@@ -44,6 +39,10 @@ export async function POST(req: Request) {
       { error: `That's ${code.length.toLocaleString()} characters. Paste one component under ${MAX_CODE_CHARS.toLocaleString()}.` },
       { status: 413 },
     );
+  }
+
+  if (!process.env.ANTHROPIC_API_KEY) {
+    return new Response(demoReviewStream(code), { headers: TEXT_HEADERS });
   }
 
   const stream = client.beta.messages.stream({
@@ -83,9 +82,7 @@ export async function POST(req: Request) {
     },
   });
 
-  return new Response(body, {
-    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
-  });
+  return new Response(body, { headers: TEXT_HEADERS });
 }
 
 function describeError(error: unknown): string {
